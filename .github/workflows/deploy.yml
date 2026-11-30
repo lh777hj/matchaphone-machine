@@ -32,6 +32,9 @@ jobs:
           npm install
       - name: Build
         run: npm run build
+      # 👇 新增这一行，用来检查打包后的文件列表
+      - name: List dist directory
+        run: ls -R dist
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact
