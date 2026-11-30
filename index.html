@@ -14,7 +14,10 @@
     <meta name="apple-touch-fullscreen" content="yes" />
     <meta name="format-detection" content="telephone=no" />
     
-    <!-- 👇 这里改成了相对路径 ./ -->
+    <!-- 👇 微软 Edge 专属图标配置 -->
+    <meta name="msapplication-TileImage" content="./icons/icon-192.png" />
+    
+    <!-- 👇 相对路径配置 -->
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" sizes="180x180" />
@@ -24,5 +27,20 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- 👇 新增：注册 Service Worker，这是 Edge 允许安装 PWA 的关键 -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js')
+            .then(registration => {
+              console.log('SW registered: ', registration);
+            })
+            .catch(registrationError => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
   </body>
 </html>
